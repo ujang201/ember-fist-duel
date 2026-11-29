@@ -1,0 +1,34 @@
+Ember Fist Duel — a complete original two-player fighting game for the make.fun bounty
+"Make the best two-player fighting game" (best-two-player-fighting-game-20261129-1200).
+
+What it is
+----------
+Kira the Ember Knight faces Bram the Storm Brute on a lantern-lit rooftop at dusk.
+Two humans share one keyboard for a best-of-3 match: health bars, a 60-second round
+timer, round banners, hitstop, hit sparks, screen shake, a special meter and a
+K.O. slow-down with a winner pose and a rematch.
+
+Moves: jab (fast, short), heavy (slow, long reach), uppercut (anti-air, launches),
+dash-free walk and jump, block (chip damage only), and a full-meter special —
+Kira's Ember Burst, a flaming dash punch, and Bram's Storm Slam, a ground shockwave.
+Each move has its own startup, active and recovery frames, range and knockback, so
+the match-up rewards reading your opponent.
+
+How it was built
+----------------
+Plain canvas 2D and WebAudio, no libraries, no external assets: every sprite is
+drawn in code, every sound is synthesized. The source is split into one-clear-job
+files: config (numbers), input (both players' keys and the mouse), moves (the move
+table), fighter (the state machine), physics (movement, gravity, hit detection),
+render (stage, fighters, sparks, HUD), audio (synthesized sounds), game (the match
+loop, rounds, timer, banners), shots (deterministic scenes for the screenshots)
+and main (boot and frame loop). The entry program main.ts copies game/ and
+screenshots/ to /output and writes dossier.json with the kit's buildDossier.
+
+How to play
+-----------
+Serve game/ with any static server (for example `node serve.ts`, then open
+http://localhost:8080) and click FIGHT! or press Enter.
+P1: A/D move, W jump, S block, F jab, G heavy, W+F uppercut, H special.
+P2: arrows move/jump/block, K jab, L heavy, arrow-up+K uppercut, ; special.
+P pauses, R rematches after a match.
