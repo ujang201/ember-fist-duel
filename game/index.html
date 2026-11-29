@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Fist Duel — a two-player fighting game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #140a18;
+    color: #f5e6c8;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  #wrap { width: min(960px, 96vw); }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #1c1033;
+    border: 2px solid #57294a;
+    border-radius: 6px;
+    image-rendering: auto;
+    cursor: pointer;
+  }
+  #help {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbbfa8;
+    text-align: center;
+  }
+  #help b { color: #ffd24d; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="540"></canvas>
+  <div id="help">
+    <b>Ember Fist Duel</b> — Kira the Ember Knight vs Bram the Storm Brute, best of 3 rounds.<br>
+    P1: <b>A/D</b> move · <b>W</b> jump · <b>S</b> block · <b>F</b> jab · <b>G</b> heavy · <b>W+F</b> uppercut · <b>H</b> special<br>
+    P2: <b>←/→</b> move · <b>↑</b> jump · <b>↓</b> block · <b>K</b> jab · <b>L</b> heavy · <b>↑+K</b> uppercut · <b>;</b> special<br>
+    <b>P</b> pause · <b>R</b> rematch · click FIGHT! to start
+  </div>
+</div>
+<script src="src/config.js"></script>
+<script src="src/input.js"></script>
+<script src="src/moves.js"></script>
+<script src="src/fighter.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
